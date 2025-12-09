@@ -21,6 +21,15 @@
         padding: 15px;
         border: 1px solid #444;
         background: rgba(255,255,255,0.02);
+        transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .task.correct {
+        border-color: #0f0;
+        background: rgba(0,255,0,0.05);
+    }
+    .task.wrong {
+        border-color: #ff3333;
+        background: rgba(255,0,0,0.03);
     }
     label {
         display: block;
@@ -63,6 +72,16 @@
         border-top: 2px dashed #555;
         padding-top: 20px;
     }
+    .answer-status {
+        margin-top: 6px;
+        font-size: 0.9em;
+    }
+    .answer-status.ok {
+        color: #0f0;
+    }
+    .answer-status.fail {
+        color: #ff5555;
+    }
 </style>
 </head>
 <body>
@@ -73,26 +92,32 @@
         <div class="task">
             <label>1. Замкнутое пространство, где всё спокойно и уравновешенно.</label>
             <input type="text" name="q1">
+            <div class="answer-status"></div>
         </div>
         <div class="task">
             <label>2. Звук, который не принадлежит настоящему, но возвращается снова и снова.</label>
             <input type="text" name="q2">
+            <div class="answer-status"></div>
         </div>
         <div class="task">
             <label>3. Острый край, который вбивается в преграду и открывает путь.</label>
             <input type="text" name="q3">
+            <div class="answer-status"></div>
         </div>
         <div class="task">
             <label>4. Холодный голос внутри, который останавливает поспешные шаги.</label>
             <input type="text" name="q4">
+            <div class="answer-status"></div>
         </div>
         <div class="task">
             <label>5. Сила, которая держит всех вместе.</label>
             <input type="text" name="q5">
+            <div class="answer-status"></div>
         </div>
         <div class="task">
             <label>6. То, что рядом, но всегда скрыто от прямого взгляда.</label>
             <input type="text" name="q6">
+            <div class="answer-status"></div>
         </div>
         <button type="button" onclick="checkAnswers()">Проверить</button>
     </form>
@@ -109,26 +134,45 @@
 <script>
 function checkAnswers() {
     const correct = ["сфера","эхо","клин","рассудок","единство","тень"];
-    const inputs = document.querySelectorAll("input[type=text]");
+    const tasks = document.querySelectorAll("#quiz .task");
+    const inputs = document.querySelectorAll("#quiz input[type=text]");
     let allCorrect = true;
-    for (let i = 0; i < 6; i++) {
-        if (inputs[i].value.trim().toLowerCase() !== correct[i]) {
+
+    for (let i = 0; i < correct.length; i++) {
+        const task = tasks[i];
+        const input = inputs[i];
+        const value = input.value.trim().toLowerCase();
+        const status = task.querySelector(".answer-status");
+
+        if (value === correct[i]) {
+            task.classList.add("correct");
+            task.classList.remove("wrong");
+            status.textContent = "Верно.";
+            status.className = "answer-status ok";
+        } else {
+            task.classList.add("wrong");
+            task.classList.remove("correct");
+            status.textContent = "Неверно, подумайте ещё.";
+            status.className = "answer-status fail";
             allCorrect = false;
-            break;
         }
     }
+
     if (allCorrect) {
-        document.getElementById("result").innerHTML = "✅ Доступ к финальной панели открыт. Для ввода кода объедини первые буквы кодовых слов. Перепроверь.";
+        document.getElementById("result").innerHTML =
+            "✅ Доступ к финальной панели открыт. Для ввода кода объедини первые буквы кодовых слов. Перепроверь.";
         document.getElementById("final").classList.remove("hidden");
     } else {
-        document.getElementById("result").innerHTML = "❌ Ошибка. Проверьте ответы ещё раз.";
+        document.getElementById("result").innerHTML =
+            "❌ Есть ошибки. Подсказка: зелёные ответы верные, красные — нет.";
     }
 }
 
 function checkFinal() {
     const code = document.getElementById("finalCode").value.trim().toLowerCase();
     if (code === "секрет") {
-        document.getElementById("result").innerHTML = "🟢 Код принят. Доступ разрешён. Обратись к тренеру.";
+        document.getElementById("result").innerHTML =
+            "🟢 Код принят. Доступ разрешён. Обратись к тренеру.";
     } else {
         document.getElementById("result").innerHTML = "❌ Неверный код.";
     }
