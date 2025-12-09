@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Панель доступа — Дело №4</title>
+<style>
+    body {
+        background-color: #111;
+        color: #d4d4d4;
+        font-family: "Courier New", monospace;
+        padding: 20px;
+    }
+    h1 {
+        color: #ff3333;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+    }
+    .task {
+        margin: 20px 0;
+        padding: 15px;
+        border: 1px solid #444;
+        background: rgba(255,255,255,0.02);
+    }
+    label {
+        display: block;
+        margin: 10px 0 5px;
+        font-weight: bold;
+        color: #aaa;
+    }
+    input[type=text] {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #333;
+        background: #000;
+        color: #0f0;
+        font-family: inherit;
+    }
+    button {
+        margin-top: 20px;
+        background: #ff3333;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+    button:hover {
+        background: #ff5555;
+    }
+    #result {
+        margin-top: 20px;
+        font-size: 1.2em;
+        text-align: center;
+        color: #0f0;
+    }
+    .hidden {
+        display: none;
+    }
+    .final {
+        margin-top: 30px;
+        border-top: 2px dashed #555;
+        padding-top: 20px;
+    }
+</style>
+</head>
+<body>
+    <h1>ПАНЕЛЬ ДОСТУПА</h1>
+    <p style="text-align:center;">Дело №4 — Введите ответы, чтобы продолжить</p>
+    
+    <form id="quiz">
+        <div class="task">
+            <label>1. Замкнутое пространство, где всё спокойно и уравновешенно.</label>
+            <input type="text" name="q1">
+        </div>
+        <div class="task">
+            <label>2. Звук, который не принадлежит настоящему, но возвращается снова и снова.</label>
+            <input type="text" name="q2">
+        </div>
+        <div class="task">
+            <label>3. Острый край, который вбивается в преграду и открывает путь.</label>
+            <input type="text" name="q3">
+        </div>
+        <div class="task">
+            <label>4. Холодный голос внутри, который останавливает поспешные шаги.</label>
+            <input type="text" name="q4">
+        </div>
+        <div class="task">
+            <label>5. Сила, которая держит всех вместе.</label>
+            <input type="text" name="q5">
+        </div>
+        <div class="task">
+            <label>6. То, что рядом, но всегда скрыто от прямого взгляда.</label>
+            <input type="text" name="q6">
+        </div>
+        <button type="button" onclick="checkAnswers()">Проверить</button>
+    </form>
+
+    <div id="final" class="final hidden">
+        <h2 style="color:#ff3333;text-align:center;">Финальный доступ</h2>
+        <p style="text-align:center;">Введите кодовое слово</p>
+        <input type="text" id="finalCode" style="width:100%;padding:8px;background:#000;color:#0f0;">
+        <button type="button" onclick="checkFinal()">Ввести</button>
+    </div>
+
+    <div id="result"></div>
+
+<script>
+function checkAnswers() {
+    const correct = ["сфера","эхо","клин","рассудок","единство","тень"];
+    const inputs = document.querySelectorAll("input[type=text]");
+    let allCorrect = true;
+    for (let i = 0; i < 6; i++) {
+        if (inputs[i].value.trim().toLowerCase() !== correct[i]) {
+            allCorrect = false;
+            break;
+        }
+    }
+    if (allCorrect) {
+        document.getElementById("result").innerHTML = "✅ Доступ к финальной панели открыт. Для ввода кода объедини первые буквы кодовых слов. Перепроверь.";
+        document.getElementById("final").classList.remove("hidden");
+    } else {
+        document.getElementById("result").innerHTML = "❌ Ошибка. Проверьте ответы ещё раз.";
+    }
+}
+
+function checkFinal() {
+    const code = document.getElementById("finalCode").value.trim().toLowerCase();
+    if (code === "секрет") {
+        document.getElementById("result").innerHTML = "🟢 Код принят. Доступ разрешён. Обратись к тренеру.";
+    } else {
+        document.getElementById("result").innerHTML = "❌ Неверный код.";
+    }
+}
+</script>
+</body>
+</html>
